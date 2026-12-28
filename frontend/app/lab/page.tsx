@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Activity, Search, AlertTriangle, FileText, Globe, Terminal, ExternalLink } from 'lucide-react'
 import LabSection from '@/app/components/lab/LabSection'
 import LabCard from '@/app/components/lab/LabCard'
@@ -326,10 +327,10 @@ export default function LabPage() {
                 <h3 className="font-semibold text-sm text-gray-900 mb-3">Quick Links</h3>
                 <ul className="text-xs space-y-2 font-mono">
                   <li>
-                    <a href="/api-docs" className="flex items-center justify-between font-semibold text-gray-800 hover:underline">
+                    <Link href="/api-docs" className="flex items-center justify-between font-semibold text-gray-800 hover:underline">
                       API Reference
                       <ExternalLink className="w-3 h-3 text-gray-300 shrink-0" />
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a href="/api/openapi" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-gray-400 hover:text-gray-700 hover:underline">

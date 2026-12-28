@@ -22,6 +22,8 @@ export default function UserMenu() {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) {
         const u: User = JSON.parse(stored)
+        // localStorage is only readable after hydration, so this must run in an effect.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setUser(u)
         datadogRum.setUser({id: u.email, name: u.name, email: u.email})
       }

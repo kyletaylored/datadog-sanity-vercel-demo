@@ -131,5 +131,15 @@ export default defineConfig({
   // Schema configuration, imported from ./src/schemaTypes/index.ts
   schema: {
     types: schemaTypes,
+    // Lead submissions are created by /api/forms/lead, not manually in Studio.
+    templates: (prev) => prev.filter((template) => template.schemaType !== 'lead'),
+  },
+
+  document: {
+    // Hide "Create new" and block duplicating lead submissions.
+    newDocumentOptions: (prev, {creationContext}) =>
+      creationContext.type === 'global' ? prev.filter((item) => item.templateId !== 'lead') : prev,
+    actions: (prev, {schemaType}) =>
+      schemaType === 'lead' ? prev.filter(({action}) => action !== 'duplicate') : prev,
   },
 })

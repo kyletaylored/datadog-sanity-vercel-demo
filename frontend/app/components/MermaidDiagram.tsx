@@ -58,13 +58,15 @@ export default function MermaidDiagram({chart, caption}: {chart: string; caption
     return () => window.removeEventListener('keydown', onKey)
   }, [modalOpen])
 
-  // Reset zoom/pan when modal closes
-  useEffect(() => {
+  // Reset zoom/pan when modal closes (adjust state during render, not in an effect)
+  const [prevModalOpen, setPrevModalOpen] = useState(modalOpen)
+  if (modalOpen !== prevModalOpen) {
+    setPrevModalOpen(modalOpen)
     if (!modalOpen) {
       setZoom(1)
       setPan({x: 0, y: 0})
     }
-  }, [modalOpen])
+  }
 
   const onMouseDown = (e: React.MouseEvent) => {
     e.preventDefault()
