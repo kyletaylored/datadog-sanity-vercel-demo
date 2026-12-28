@@ -1,0 +1,51 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      opentelemetry:
+        patterns:
+          - '@opentelemetry/*'
+          - '@vercel/otel'
+      datadog:
+        patterns:
+          - '@datadog/*'
+      sanity:
+        patterns:
+          - 'sanity'
+          - '@sanity/*'
+          - 'next-sanity'
+      next:
+        patterns:
+          - 'next'
+          - 'eslint-config-next'
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # @vercel/otel peers cap OpenTelemetry experimental packages at <0.300.0 and stable SDK packages at <3.0.0.
+      - dependency-name: '@opentelemetry/api-logs'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/exporter-logs-otlp-http'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/exporter-metrics-otlp-proto'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/instrumentation'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/sdk-logs'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/sdk-metrics'
+        versions: ['>=3.0.0']
+      - dependency-name: '@opentelemetry/instrumentation-runtime-node'
+        versions: ['>=0.37.0']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
