@@ -10,9 +10,8 @@ export const lead = defineType({
   title: 'Lead',
   type: 'document',
   icon: UsersIcon,
-  // Submissions are created by the API, not manually in Studio.
-  // Hide the "Create new" button by making __experimental_actions read-only.
-  __experimental_actions: ['update', 'publish', 'delete'],
+  // Submissions are created by the API, not manually in Studio. Creation and
+  // duplication are disabled in sanity.config.ts (schema.templates / document).
   fields: [
     defineField({
       name: 'name',

@@ -4,7 +4,7 @@
  * Falls back gracefully when not in a git repo.
  */
 
-import simpleGit from 'simple-git'
+import {simpleGit} from 'simple-git'
 
 export interface GitMeta {
   sha: string

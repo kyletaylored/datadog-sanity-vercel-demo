@@ -1,0 +1,56 @@
+name: Datadog Code Security
+
+# Datadog SCA and SAST jobs only support the `push` trigger.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datadog-code-security-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Skip (instead of failing) until DD_API_KEY and DD_APP_KEY repository secrets are configured.
+  HAS_DD_KEYS: ${{ secrets.DD_API_KEY != '' && secrets.DD_APP_KEY != '' }}
+
+jobs:
+  software-composition-analysis:
+    name: Datadog SCA (SBOM upload)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        if: env.HAS_DD_KEYS == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Check imported libraries are secure and compliant
+        if: env.HAS_DD_KEYS == 'true'
+        uses: DataDog/datadog-sca-github-action@37d973e751cff3de3d5dd4fc46160262688e1fa7 # v4.5.0
+        with:
+          dd_api_key: ${{ secrets.DD_API_KEY }}
+          dd_app_key: ${{ secrets.DD_APP_KEY }}
+          dd_site: datadoghq.com
+      - name: Missing Datadog keys
+        if: env.HAS_DD_KEYS != 'true'
+        run: echo "::warning::DD_API_KEY / DD_APP_KEY secrets are not set; skipping Datadog SCA."
+
+  static-analysis:
+    name: Datadog Static Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        if: env.HAS_DD_KEYS == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Check code meets quality and security standards
+        if: env.HAS_DD_KEYS == 'true'
+        uses: DataDog/datadog-static-analyzer-github-action@8340f18875fcefca86844b5f947ce2431387e552 # v3.0.0
+        with:
+          dd_api_key: ${{ secrets.DD_API_KEY }}
+          dd_app_key: ${{ secrets.DD_APP_KEY }}
+          dd_site: datadoghq.com
+          cpu_count: 2
+          enable_performance_statistics: false
+      - name: Missing Datadog keys
+        if: env.HAS_DD_KEYS != 'true'
+        run: echo "::warning::DD_API_KEY / DD_APP_KEY secrets are not set; skipping Datadog Static Code Analysis."
