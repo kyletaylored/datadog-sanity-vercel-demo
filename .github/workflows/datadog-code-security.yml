@@ -1,7 +1,6 @@
 name: Datadog Code Security
 
 # Datadog SCA and SAST jobs only support the `push` trigger.
-# Findings upload to the US3 org (us3.datadoghq.com); DD_API_KEY / DD_APP_KEY must be US3 keys.
 on:
   push:
   workflow_dispatch:
@@ -31,7 +30,7 @@ jobs:
         with:
           dd_api_key: ${{ secrets.DD_API_KEY }}
           dd_app_key: ${{ secrets.DD_APP_KEY }}
-          dd_site: us3.datadoghq.com
+          dd_site: datadoghq.com
       - name: Missing Datadog keys
         if: env.HAS_DD_KEYS != 'true'
         run: echo "::warning::DD_API_KEY / DD_APP_KEY secrets are not set; skipping Datadog SCA."
@@ -49,7 +48,7 @@ jobs:
         with:
           dd_api_key: ${{ secrets.DD_API_KEY }}
           dd_app_key: ${{ secrets.DD_APP_KEY }}
-          dd_site: us3.datadoghq.com
+          dd_site: datadoghq.com
           cpu_count: 2
           enable_performance_statistics: false
       - name: Missing Datadog keys
