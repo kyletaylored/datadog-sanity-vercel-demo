@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
-import {ThListIcon, ControlsIcon} from '@sanity/icons'
+import {ThListIcon} from '@sanity/icons/ThList'
+import {ControlsIcon} from '@sanity/icons/Controls'
 
 const ICON_OPTIONS = [
   'Activity', 'BarChart3', 'Bell', 'Check', 'Code', 'Cpu',

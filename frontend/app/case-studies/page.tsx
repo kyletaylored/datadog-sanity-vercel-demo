@@ -1,5 +1,6 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
+import {stegaClean} from 'next-sanity'
 import {sanityFetch} from '@/sanity/lib/live'
 import {resourcesPostsQuery} from '@/sanity/lib/queries'
 
@@ -18,7 +19,7 @@ const stats = [
 export default async function CaseStudiesPage() {
   const {data} = await sanityFetch({query: resourcesPostsQuery})
   const posts = data ?? []
-  const caseStudies = posts.filter((p) => p.category === 'Case Study')
+  const caseStudies = posts.filter((p) => stegaClean(p.category) === 'Case Study')
 
   return (
     <div className="min-h-screen">

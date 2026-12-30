@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Checkout
         if: env.HAS_DD_KEYS == 'true'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check imported libraries are secure and compliant
         if: env.HAS_DD_KEYS == 'true'
         uses: DataDog/datadog-sca-github-action@37d973e751cff3de3d5dd4fc46160262688e1fa7 # v4.5.0
@@ -41,7 +41,7 @@ jobs:
     steps:
       - name: Checkout
         if: env.HAS_DD_KEYS == 'true'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check code meets quality and security standards
         if: env.HAS_DD_KEYS == 'true'
         uses: DataDog/datadog-static-analyzer-github-action@8340f18875fcefca86844b5f947ce2431387e552 # v3.0.0

@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {UsersIcon} from '@sanity/icons'
+import {UsersIcon} from '@sanity/icons/Users'
 
 /**
  * Lead submission document — written server-side via /api/forms/lead.
