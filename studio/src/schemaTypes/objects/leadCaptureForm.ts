@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
-import {EnvelopeIcon, ControlsIcon} from '@sanity/icons'
+import {EnvelopeIcon} from '@sanity/icons/Envelope'
+import {ControlsIcon} from '@sanity/icons/Controls'
 
 export const leadCaptureForm = defineType({
   name: 'leadCaptureForm',

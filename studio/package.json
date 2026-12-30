@@ -18,16 +18,16 @@
     "import": "sanity dataset import martech-pulse-sample-data/data.ndjson production --missing"
   },
   "dependencies": {
-    "@sanity/assist": "^5.0.4",
-    "@sanity/icons": "^3.7.4",
-    "@sanity/vision": "^5.18.0",
+    "@sanity/assist": "^7.0.4",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/vision": "^7.1.0",
     "date-fns": "^4.4.0",
     "pluralize-esm": "^9.0.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rxjs": "^7.8.2",
-    "sanity": "^5.18.0",
-    "sanity-plugin-asset-source-unsplash": "^7.0.0",
+    "sanity": "^7.1.0",
+    "sanity-plugin-asset-source-unsplash": "^8.0.3",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {

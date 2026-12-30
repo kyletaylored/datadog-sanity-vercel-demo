@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
-import {TagIcon, ControlsIcon} from '@sanity/icons'
+import {TagIcon} from '@sanity/icons/Tag'
+import {ControlsIcon} from '@sanity/icons/Controls'
 
 export const pricingTable = defineType({
   name: 'pricingTable',
